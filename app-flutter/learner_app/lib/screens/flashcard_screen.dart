@@ -52,6 +52,7 @@ class _FlashcardScreenState extends State<FlashcardScreen> {
                     child: Padding(
                       padding: const EdgeInsets.all(16.0),
                       child: showBack
+                          // 🔹 Mặt sau
                           ? Column(
                               mainAxisAlignment: MainAxisAlignment.center,
                               children: [
@@ -60,12 +61,41 @@ class _FlashcardScreenState extends State<FlashcardScreen> {
                                   style: const TextStyle(fontSize: 24),
                                 ),
                                 const SizedBox(height: 12),
-                                Text(v['example']),
+                                if ((v['example'] ?? '').isNotEmpty)
+                                  Text(v['example']),
+                                const SizedBox(height: 12),
+                                if ((v['image_url'] ?? '').isNotEmpty)
+                                  Image.network(
+                                    "http://192.168.1.185:8080${v['image_url']}",
+                                    height: 120,
+                                    errorBuilder: (c, e, s) =>
+                                        const Text("Image not found"),
+                                  ),
                               ],
                             )
-                          : Text(
-                              v['word'],
-                              style: const TextStyle(fontSize: 32),
+                          // 🔹 Mặt trước
+                          : Column(
+                              mainAxisAlignment: MainAxisAlignment.center,
+                              children: [
+                                Text(
+                                  v['word'],
+                                  style: const TextStyle(
+                                    fontSize: 32,
+                                    fontWeight: FontWeight.bold,
+                                  ),
+                                ),
+                                const SizedBox(height: 12),
+                                if ((v['part_of_speech'] ?? '').isNotEmpty)
+                                  Text("(${v['part_of_speech']})"),
+                                if ((v['phonetic'] ?? '').isNotEmpty)
+                                  Text(
+                                    "[${v['phonetic']}]",
+                                    style: const TextStyle(
+                                      fontSize: 16,
+                                      fontStyle: FontStyle.italic,
+                                    ),
+                                  ),
+                              ],
                             ),
                     ),
                   ),

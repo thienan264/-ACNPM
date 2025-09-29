@@ -121,7 +121,7 @@ if ($path === '/vocab/topics' && $method === 'GET') {
 if (preg_match('#^/vocab/by-topic/(\d+)$#',$path,$m) && $method==='GET') {
   $tid=(int)$m[1];
   $pdo=Db::pdo();
-  $stmt=$pdo->prepare('SELECT id,word,meaning,example FROM vocabulary WHERE topic_id=:tid');
+  $stmt=$pdo->prepare('SELECT id, word, meaning, example, part_of_speech, phonetic, image_url FROM vocabulary WHERE topic_id=:tid');
   $stmt->execute([':tid'=>$tid]);
   Json::send($stmt->fetchAll(PDO::FETCH_ASSOC));
   exit;
