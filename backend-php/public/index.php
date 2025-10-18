@@ -7,9 +7,12 @@ require __DIR__.'/../src/Db.php';
 require __DIR__.'/../src/Json.php';
 require __DIR__.'/../src/Auth.php';
 
+
+
 $method = $_SERVER['REQUEST_METHOD'];
 $path = parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH);
 
+require_once __DIR__ . '/../routes/vocab_quiz.php';
 // handle preflight CORS
 if ($method === 'OPTIONS') { Json::send(['ok'=>true]); exit; }
 
@@ -22,7 +25,7 @@ if ($path === '/auth/register' && $method === 'POST') {
   $email = trim(strtolower($input['email'] ?? ''));
   $password = $input['password'] ?? '';
 
-  // validate
+  // validate`
   if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
     Json::send(['error'=>'Invalid email'], 400); exit;
   }

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:learner_app/screens/quiz_screen.dart';
 import 'package:learner_app/services/api_service.dart';
 import 'package:learner_app/widgets/flashcard.dart';
 
@@ -75,6 +76,22 @@ class _FlashcardScreenState extends State<FlashcardScreen> {
                 icon: const Icon(Icons.arrow_forward),
                 label: const Text("Next"),
               ),
+              const SizedBox(height: 24),
+
+              // 🔹 Nút Start Quiz (chuyển qua màn QuizScreen)
+              ElevatedButton(
+                onPressed: () => Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (_) => QuizScreen(
+                      topicId: widget.topicId,
+                      topicName: widget.topicName,
+                    ),
+                  ),
+                ),
+                child: const Text("Start Quiz"),
+              ),
+
               const SizedBox(height: 24),
             ],
           );
